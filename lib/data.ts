@@ -294,6 +294,7 @@ export const PROJECTS: Project[] = [
     ],
     repo: "https://github.com/yadavshruti6/NexusHire",
     live: "https://nexus-hire-tawny.vercel.app",
+    screenshot: "/screenshots/nexushire.png",
     status: "live",
     statusNote: "Mock data, frontend-only prototype.",
   },
@@ -382,6 +383,7 @@ export type MoreProject = {
   tags: string[];
   repo: string;
   live?: string;
+  screenshot?: string;
 };
 
 export const MORE_PROJECTS: MoreProject[] = [
@@ -392,6 +394,7 @@ export const MORE_PROJECTS: MoreProject[] = [
     tags: ["Voice-first", "Hindi / Hinglish / English", "Wispr Flow Hackathon"],
     repo: "https://github.com/yadavshruti6/BoloFasal",
     live: "https://yadavshruti6.github.io/BoloFasal/",
+    screenshot: "/screenshots/bolofasal.png",
   },
   {
     title: "ReviewPilot",
@@ -475,6 +478,7 @@ export const NAV_LINKS = [
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Gallery", href: "#gallery" },
   { label: "Coding", href: "#coding" },
   { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" },

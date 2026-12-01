@@ -242,7 +242,19 @@ export default function Projects() {
           <div className="grid gap-6 md:grid-cols-3">
             {MORE_PROJECTS.map((project, i) => (
               <Reveal key={project.title} delay={i * 0.08} className="h-full">
-                <article className="flex h-full flex-col rounded-3xl border border-zinc-200/80 bg-white/70 p-6 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/5">
+                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200/80 bg-white/70 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-white/5">
+                  {project.screenshot ? (
+                    <div className="relative aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+                      <Image
+                        src={project.screenshot}
+                        alt={`Screenshot of the ${project.title} project`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  ) : null}
+                  <div className="flex flex-1 flex-col p-6">
                   <h4 className="text-lg font-bold text-zinc-900 dark:text-white">
                     {project.title}
                   </h4>
@@ -280,6 +292,7 @@ export default function Projects() {
                         <ExternalLink className="h-4 w-4" aria-hidden="true" /> Live Demo
                       </a>
                     ) : null}
+                  </div>
                   </div>
                 </article>
               </Reveal>
