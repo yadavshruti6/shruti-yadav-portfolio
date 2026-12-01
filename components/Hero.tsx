@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { animate, motion, useInView } from "framer-motion";
 import { ArrowDown, Download, Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { PROFILE, STATS } from "@/lib/data";
@@ -14,6 +16,29 @@ const item = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } },
 };
+
+function CountUp({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [display, setDisplay] = useState("0");
+
+  useEffect(() => {
+    if (!inView) return;
+    const target = parseInt(value, 10);
+    if (Number.isNaN(target)) {
+      setDisplay(value);
+      return;
+    }
+    const controls = animate(0, target, {
+      duration: 1.6,
+      ease: "easeOut",
+      onUpdate: (v) => setDisplay(String(Math.round(v))),
+    });
+    return () => controls.stop();
+  }, [inView, value]);
+
+  return <span ref={ref}>{display}</span>;
+}
 
 export default function Hero() {
   return (
@@ -36,6 +61,31 @@ export default function Hero() {
         className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-3xl text-center">
+          {/* Photo with spinning gradient ring */}
+          <motion.div
+            variants={item}
+            className="relative mx-auto mb-8 h-44 w-44 sm:h-52 sm:w-52"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute -inset-6 rounded-full bg-violet-500/30 blur-2xl dark:bg-violet-600/30"
+            />
+            <div
+              aria-hidden="true"
+              className="animate-spin-slow absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#8b5cf6,#ec4899,#22d3ee,#8b5cf6)]"
+            />
+            <div className="absolute inset-[5px] overflow-hidden rounded-full border-4 border-white bg-white shadow-2xl dark:border-zinc-900 dark:bg-zinc-900">
+              <Image
+                src={PROFILE.photo}
+                alt="Shruti Yadav"
+                width={320}
+                height={320}
+                className="h-full w-full object-cover"
+                priority
+              />
+            </div>
+          </motion.div>
+
           <motion.p
             variants={item}
             className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-sm font-medium text-violet-600 dark:text-violet-300"
@@ -143,7 +193,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Animated stats row */}
+        {/* Animated stats row (count-up on view) */}
         <motion.dl
           variants={item}
           className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4"
@@ -157,7 +207,7 @@ export default function Hero() {
                 {stat.label}
               </dt>
               <dd className="order-1 text-2xl font-extrabold text-zinc-900 sm:text-3xl dark:text-white">
-                {stat.value}
+                <CountUp value={stat.value} />
               </dd>
             </div>
           ))}

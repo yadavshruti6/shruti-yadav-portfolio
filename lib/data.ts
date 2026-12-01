@@ -19,6 +19,7 @@ export const PROFILE = {
   hackerrank: "https://www.hackerrank.com/profile/yadavshruti",
   resumeFullStack: "/resume/Shruti_Yadav_Resume_FullStack.pdf",
   resumeAiMl: "/resume/Shruti_Yadav_Resume_AI_ML.pdf",
+  photo: "/shruti-photo.jpg",
 };
 
 export const STATS = [
@@ -26,6 +27,28 @@ export const STATS = [
   { value: "2", label: "Internships completed" },
   { value: "10", label: "Projects showcased" },
   { value: "17", label: "LeetCode badges earned" },
+];
+
+// Scrolling tech ticker under the hero — verified skills only.
+export const TECH_TICKER = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "JavaScript",
+  "Node.js",
+  "Express",
+  "Python",
+  "Flask",
+  "FastAPI",
+  "Tailwind CSS",
+  "MongoDB",
+  "PostgreSQL",
+  "MySQL",
+  "scikit-learn",
+  "LangGraph",
+  "Docker",
+  "Git",
+  "Prisma",
 ];
 
 export type SkillCategory = {

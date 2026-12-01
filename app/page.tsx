@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import TechTicker from "@/components/TechTicker";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <TechTicker />
       <About />
       <Skills />
       <Experience />
